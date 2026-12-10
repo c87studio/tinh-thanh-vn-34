@@ -1,0 +1,52 @@
+name: Publish to npm (founder approval required)
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub Release tag (e.g. v1.0.0)
+        required: true
+        type: string
+permissions: {}
+jobs:
+  publish:
+    if: ${{ vars.NPM_PUBLISH_APPROVED == 'true' && (github.event_name == 'release' || github.ref == 'refs/heads/main') }}
+    environment: npm-publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify published, non-prerelease GitHub tag
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
+            --jq '(.draft == false and .prerelease == false)' | grep -qx true
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify version, main ancestry and tests
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          npm test
+      - name: Publish with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [[ -z "$NODE_AUTH_TOKEN" ]]; then
+            echo 'Missing NPM_TOKEN. No package was published.' >&2
+            exit 1
+          fi
+          npm publish --provenance --access public
