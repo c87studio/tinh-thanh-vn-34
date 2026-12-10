@@ -1,8 +1,21 @@
 # Vietnam's 34 provinces and municipalities
 
+[![Tests](https://github.com/c87studio/tinh-thanh-vn-34/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/c87studio/tinh-thanh-vn-34/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [Tiếng Việt](README.md) · [MIT license](LICENSE)
 
 A small dataset and lookup library for the **34 provincial-level units operational from July 1, 2025**, mapped from the **63 units immediately before the merger**. No API or runtime dependencies.
+
+[Open the demo](https://c87studio.github.io/tinh-thanh-vn-34/demo/)
+
+![Demo: searching soc trang returns Sóc Trăng (Cần Thơ mới)](demo/soc-trang.gif)
+
+## Downloads
+
+- [GitHub Release v1.0.0](https://github.com/c87studio/tinh-thanh-vn-34/releases/tag/v1.0.0) (data and compiled ESM ZIP once released).
+- JSON: [34 current provincial units](https://raw.githubusercontent.com/c87studio/tinh-thanh-vn-34/main/data/provinces.json) · [Mapping from the 63 former units](https://raw.githubusercontent.com/c87studio/tinh-thanh-vn-34/main/data/legacy-provinces.json).
+
+## Quick start
 
 - Open `demo/index.html` in your browser for a self-contained offline picker.
 - Read JSON in `data/` directly. Current codes are **two-character strings**; keep leading zeroes. Do not infer old administrative codes from the new ones.

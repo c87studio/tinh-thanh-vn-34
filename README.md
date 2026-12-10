@@ -1,8 +1,19 @@
 # Tỉnh thành Việt Nam 34
 
+[![Kiểm thử](https://github.com/c87studio/tinh-thanh-vn-34/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/c87studio/tinh-thanh-vn-34/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [English](README.en.md) · [Giấy phép MIT](LICENSE)
 
 Bộ dữ liệu và hàm tra cứu **34 đơn vị cấp tỉnh từ 01/07/2025**, đối chiếu với **63 đơn vị ngay trước sáp nhập**. Dùng cho bộ chọn tỉnh hoặc tìm tên cũ; không cần API hay thư viện lúc chạy.
+
+[Mở demo](https://c87studio.github.io/tinh-thanh-vn-34/demo/)
+
+![Demo: gõ soc trang và nhận Sóc Trăng (Cần Thơ mới)](demo/soc-trang.gif)
+
+## Tải về
+
+- [GitHub Release v1.0.0](https://github.com/c87studio/tinh-thanh-vn-34/releases/tag/v1.0.0) (có ZIP dữ liệu và bản ESM đã build khi phát hành).
+- JSON: [34 tỉnh thành](https://raw.githubusercontent.com/c87studio/tinh-thanh-vn-34/main/data/provinces.json) · [Ánh xạ 63 tỉnh cũ](https://raw.githubusercontent.com/c87studio/tinh-thanh-vn-34/main/data/legacy-provinces.json).
 
 ## Dùng nhanh
 
