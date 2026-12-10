@@ -27,7 +27,7 @@ jobs:
           path: tinh-thanh-vn-34-v1.0.0.zip
           if-no-files-found: error
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
