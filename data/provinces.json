@@ -1,0 +1,206 @@
+[
+  {
+    "code": "01",
+    "name": "Hà Nội",
+    "asciiName": "Ha Noi",
+    "type": "city"
+  },
+  {
+    "code": "04",
+    "name": "Cao Bằng",
+    "asciiName": "Cao Bang",
+    "type": "province"
+  },
+  {
+    "code": "08",
+    "name": "Tuyên Quang",
+    "asciiName": "Tuyen Quang",
+    "type": "province"
+  },
+  {
+    "code": "11",
+    "name": "Điện Biên",
+    "asciiName": "Dien Bien",
+    "type": "province"
+  },
+  {
+    "code": "12",
+    "name": "Lai Châu",
+    "asciiName": "Lai Chau",
+    "type": "province"
+  },
+  {
+    "code": "14",
+    "name": "Sơn La",
+    "asciiName": "Son La",
+    "type": "province"
+  },
+  {
+    "code": "15",
+    "name": "Lào Cai",
+    "asciiName": "Lao Cai",
+    "type": "province"
+  },
+  {
+    "code": "19",
+    "name": "Thái Nguyên",
+    "asciiName": "Thai Nguyen",
+    "type": "province"
+  },
+  {
+    "code": "20",
+    "name": "Lạng Sơn",
+    "asciiName": "Lang Son",
+    "type": "province"
+  },
+  {
+    "code": "22",
+    "name": "Quảng Ninh",
+    "asciiName": "Quang Ninh",
+    "type": "province"
+  },
+  {
+    "code": "24",
+    "name": "Bắc Ninh",
+    "asciiName": "Bac Ninh",
+    "type": "province"
+  },
+  {
+    "code": "25",
+    "name": "Phú Thọ",
+    "asciiName": "Phu Tho",
+    "type": "province"
+  },
+  {
+    "code": "31",
+    "name": "Hải Phòng",
+    "asciiName": "Hai Phong",
+    "type": "city"
+  },
+  {
+    "code": "33",
+    "name": "Hưng Yên",
+    "asciiName": "Hung Yen",
+    "type": "province"
+  },
+  {
+    "code": "37",
+    "name": "Ninh Bình",
+    "asciiName": "Ninh Binh",
+    "type": "province"
+  },
+  {
+    "code": "38",
+    "name": "Thanh Hóa",
+    "asciiName": "Thanh Hoa",
+    "type": "province"
+  },
+  {
+    "code": "40",
+    "name": "Nghệ An",
+    "asciiName": "Nghe An",
+    "type": "province"
+  },
+  {
+    "code": "42",
+    "name": "Hà Tĩnh",
+    "asciiName": "Ha Tinh",
+    "type": "province"
+  },
+  {
+    "code": "44",
+    "name": "Quảng Trị",
+    "asciiName": "Quang Tri",
+    "type": "province"
+  },
+  {
+    "code": "46",
+    "name": "Huế",
+    "asciiName": "Hue",
+    "type": "city"
+  },
+  {
+    "code": "48",
+    "name": "Đà Nẵng",
+    "asciiName": "Da Nang",
+    "type": "city"
+  },
+  {
+    "code": "51",
+    "name": "Quảng Ngãi",
+    "asciiName": "Quang Ngai",
+    "type": "province"
+  },
+  {
+    "code": "52",
+    "name": "Gia Lai",
+    "asciiName": "Gia Lai",
+    "type": "province"
+  },
+  {
+    "code": "56",
+    "name": "Khánh Hòa",
+    "asciiName": "Khanh Hoa",
+    "type": "province"
+  },
+  {
+    "code": "66",
+    "name": "Đắk Lắk",
+    "asciiName": "Dak Lak",
+    "type": "province"
+  },
+  {
+    "code": "68",
+    "name": "Lâm Đồng",
+    "asciiName": "Lam Dong",
+    "type": "province"
+  },
+  {
+    "code": "75",
+    "name": "Đồng Nai",
+    "asciiName": "Dong Nai",
+    "type": "province"
+  },
+  {
+    "code": "79",
+    "name": "Hồ Chí Minh",
+    "asciiName": "Ho Chi Minh",
+    "type": "city"
+  },
+  {
+    "code": "80",
+    "name": "Tây Ninh",
+    "asciiName": "Tay Ninh",
+    "type": "province"
+  },
+  {
+    "code": "82",
+    "name": "Đồng Tháp",
+    "asciiName": "Dong Thap",
+    "type": "province"
+  },
+  {
+    "code": "86",
+    "name": "Vĩnh Long",
+    "asciiName": "Vinh Long",
+    "type": "province"
+  },
+  {
+    "code": "91",
+    "name": "An Giang",
+    "asciiName": "An Giang",
+    "type": "province"
+  },
+  {
+    "code": "92",
+    "name": "Cần Thơ",
+    "asciiName": "Can Tho",
+    "type": "city"
+  },
+  {
+    "code": "96",
+    "name": "Cà Mau",
+    "asciiName": "Ca Mau",
+    "type": "province"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "tinh-thanh-vn-34",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vietnam's 34 province-level units, with a lookup from the pre-merger 63",
+  "license": "MIT",
+  "author": "C87 Studio",
+  "engines": {"node": ">=24"},
+  "exports": {
+    ".": {"types": "./src/index.ts", "import": "./dist/index.js"},
+    "./provinces.json": "./data/provinces.json",
+    "./legacy-provinces.json": "./data/legacy-provinces.json",
+    "./places.json": "./data/places.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/build-demo.mjs",
+    "test": "npm run build && node --test"
+  }
+}

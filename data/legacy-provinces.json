@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Hà Nội",
+    "currentCode": "01"
+  },
+  {
+    "name": "Cao Bằng",
+    "currentCode": "04"
+  },
+  {
+    "name": "Hà Giang",
+    "currentCode": "08"
+  },
+  {
+    "name": "Tuyên Quang",
+    "currentCode": "08"
+  },
+  {
+    "name": "Điện Biên",
+    "currentCode": "11"
+  },
+  {
+    "name": "Lai Châu",
+    "currentCode": "12"
+  },
+  {
+    "name": "Sơn La",
+    "currentCode": "14"
+  },
+  {
+    "name": "Lào Cai",
+    "currentCode": "15"
+  },
+  {
+    "name": "Yên Bái",
+    "currentCode": "15"
+  },
+  {
+    "name": "Bắc Kạn",
+    "currentCode": "19"
+  },
+  {
+    "name": "Thái Nguyên",
+    "currentCode": "19"
+  },
+  {
+    "name": "Lạng Sơn",
+    "currentCode": "20"
+  },
+  {
+    "name": "Quảng Ninh",
+    "currentCode": "22"
+  },
+  {
+    "name": "Bắc Giang",
+    "currentCode": "24"
+  },
+  {
+    "name": "Bắc Ninh",
+    "currentCode": "24"
+  },
+  {
+    "name": "Hòa Bình",
+    "currentCode": "25"
+  },
+  {
+    "name": "Phú Thọ",
+    "currentCode": "25"
+  },
+  {
+    "name": "Vĩnh Phúc",
+    "currentCode": "25"
+  },
+  {
+    "name": "Hải Dương",
+    "currentCode": "31"
+  },
+  {
+    "name": "Hải Phòng",
+    "currentCode": "31"
+  },
+  {
+    "name": "Hưng Yên",
+    "currentCode": "33"
+  },
+  {
+    "name": "Thái Bình",
+    "currentCode": "33"
+  },
+  {
+    "name": "Hà Nam",
+    "currentCode": "37"
+  },
+  {
+    "name": "Nam Định",
+    "currentCode": "37"
+  },
+  {
+    "name": "Ninh Bình",
+    "currentCode": "37"
+  },
+  {
+    "name": "Thanh Hóa",
+    "currentCode": "38"
+  },
+  {
+    "name": "Nghệ An",
+    "currentCode": "40"
+  },
+  {
+    "name": "Hà Tĩnh",
+    "currentCode": "42"
+  },
+  {
+    "name": "Quảng Bình",
+    "currentCode": "44"
+  },
+  {
+    "name": "Quảng Trị",
+    "currentCode": "44"
+  },
+  {
+    "name": "Huế",
+    "currentCode": "46"
+  },
+  {
+    "name": "Đà Nẵng",
+    "currentCode": "48"
+  },
+  {
+    "name": "Quảng Nam",
+    "currentCode": "48"
+  },
+  {
+    "name": "Kon Tum",
+    "currentCode": "51"
+  },
+  {
+    "name": "Quảng Ngãi",
+    "currentCode": "51"
+  },
+  {
+    "name": "Bình Định",
+    "currentCode": "52"
+  },
+  {
+    "name": "Gia Lai",
+    "currentCode": "52"
+  },
+  {
+    "name": "Khánh Hòa",
+    "currentCode": "56"
+  },
+  {
+    "name": "Ninh Thuận",
+    "currentCode": "56"
+  },
+  {
+    "name": "Đắk Lắk",
+    "currentCode": "66"
+  },
+  {
+    "name": "Phú Yên",
+    "currentCode": "66"
+  },
+  {
+    "name": "Bình Thuận",
+    "currentCode": "68"
+  },
+  {
+    "name": "Đắk Nông",
+    "currentCode": "68"
+  },
+  {
+    "name": "Lâm Đồng",
+    "currentCode": "68"
+  },
+  {
+    "name": "Bình Phước",
+    "currentCode": "75"
+  },
+  {
+    "name": "Đồng Nai",
+    "currentCode": "75"
+  },
+  {
+    "name": "Bà Rịa - Vũng Tàu",
+    "currentCode": "79"
+  },
+  {
+    "name": "Bình Dương",
+    "currentCode": "79"
+  },
+  {
+    "name": "Hồ Chí Minh",
+    "currentCode": "79"
+  },
+  {
+    "name": "Long An",
+    "currentCode": "80"
+  },
+  {
+    "name": "Tây Ninh",
+    "currentCode": "80"
+  },
+  {
+    "name": "Đồng Tháp",
+    "currentCode": "82"
+  },
+  {
+    "name": "Tiền Giang",
+    "currentCode": "82"
+  },
+  {
+    "name": "Bến Tre",
+    "currentCode": "86"
+  },
+  {
+    "name": "Trà Vinh",
+    "currentCode": "86"
+  },
+  {
+    "name": "Vĩnh Long",
+    "currentCode": "86"
+  },
+  {
+    "name": "An Giang",
+    "currentCode": "91"
+  },
+  {
+    "name": "Kiên Giang",
+    "currentCode": "91"
+  },
+  {
+    "name": "Cần Thơ",
+    "currentCode": "92"
+  },
+  {
+    "name": "Hậu Giang",
+    "currentCode": "92"
+  },
+  {
+    "name": "Sóc Trăng",
+    "currentCode": "92"
+  },
+  {
+    "name": "Bạc Liêu",
+    "currentCode": "96"
+  },
+  {
+    "name": "Cà Mau",
+    "currentCode": "96"
+  }
+]
