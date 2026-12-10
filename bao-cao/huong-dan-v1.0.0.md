@@ -1,0 +1,5 @@
+# Chuẩn bị v1.0.0
+
+- Chỉ phát hành GitHub Release từ commit đã được duyệt trên `main`. Tải ZIP do CI dựng (hoặc chạy `npm test` rồi `zip -r tinh-thanh-vn-34-v1.0.0.zip data dist LICENSE README.md README.en.md`). Nhớ đính kèm ZIP, không dùng ZIP mã nguồn tự sinh thay cho bản đã build.
+- Ghi chú phát hành: danh sách 34 đơn vị cấp tỉnh và ánh xạ 63 đơn vị cũ theo Nghị quyết 202/2025/QH15 và Quyết định 19/2025/QĐ-TTg. Gồm JSON, ESM, khai báo kiểu và giấy phép MIT. Không có dữ liệu cấp xã.
+- GitHub Release và npm là hai bước riêng. **Để trống `NPM_PUBLISH_APPROVED` khi phát hành trên GitHub lần này.** Chỉ sau khi founder duyệt riêng cho npm: chuẩn bị tài khoản npm và token phát hành có phạm vi phù hợp, lưu dưới tên `NPM_TOKEN` trong environment `npm-publish`, đặt required reviewer cho environment nếu khả dụng và bật biến repo `NPM_PUBLISH_APPROVED=true`. Nếu Release đã phát hành, chọn workflow “Publish to npm” từ `main` và nhập tag đã phát hành. Xóa hoặc tắt biến sau khi dùng. Không ghi token vào log hoặc Git.
