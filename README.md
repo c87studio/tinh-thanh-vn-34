@@ -17,6 +17,10 @@ Bộ dữ liệu và hàm tra cứu **34 đơn vị cấp tỉnh từ 01/07/2025
 
 ## Dùng nhanh
 
+Nếu tải **ZIP v1.0.0**, giải nén rồi dùng JSON trong `data/` hoặc import trực tiếp từ `./dist/index.js` bằng Node 24+; không cần cài hay build. ZIP không chứa mã nguồn hoặc demo HTML, anh chị có thể dùng demo online ở trên.
+
+Các bước sau dành cho bản tải toàn bộ mã nguồn từ GitHub:
+
 - Mở `demo/index.html` trong trình duyệt. Ô chọn tỉnh dùng được offline, không tải dữ liệu lên mạng.
 - Lấy JSON trực tiếp từ thư mục `data/`. Mã hiện hành là **chuỗi hai chữ số**, giữ số 0 đầu. Không dùng mã mới để suy ra mã tỉnh cũ.
 - Với Node 24+, chạy `npm run build` rồi dùng ESM. Nguồn TypeScript nằm ở `src/index.ts`.

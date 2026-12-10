@@ -17,6 +17,10 @@ A small dataset and lookup library for the **34 provincial-level units operation
 
 ## Quick start
 
+If you downloaded the **v1.0.0 ZIP**, extract it and use the JSON in `data/` or import `./dist/index.js` directly with Node 24+. No install or build is needed. Use the online demo above; the release ZIP does not include source or the HTML demo.
+
+The following steps are for a full repository checkout:
+
 - Open `demo/index.html` in your browser for a self-contained offline picker.
 - Read JSON in `data/` directly. Current codes are **two-character strings**; keep leading zeroes. Do not infer old administrative codes from the new ones.
 - For ESM on Node 24+, run `npm run build`. TypeScript source: `src/index.ts`.
