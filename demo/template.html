@@ -3,7 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bộ chọn 34 tỉnh, thành Việt Nam</title>
+<title>Danh sách 34 tỉnh thành sau sáp nhập 1/7/2025 và ánh xạ 63 tỉnh cũ</title>
+<meta name="description" content="Danh sách 34 tỉnh thành sau sáp nhập 1/7/2025 và ánh xạ 63 tỉnh cũ. Tải JSON hoặc tra cứu tên tỉnh cũ, không cần API.">
+<link rel="canonical" href="https://c87studio.github.io/tinh-thanh-vn-34/demo/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Danh sách 34 tỉnh thành sau sáp nhập 1/7/2025 và ánh xạ 63 tỉnh cũ",
+  "description": "Danh sách 34 tỉnh thành sau sáp nhập 1/7/2025 và ánh xạ 63 tỉnh cũ. Dữ liệu cấp tỉnh, tải JSON và tìm kiếm không dấu.",
+  "url": "https://c87studio.github.io/tinh-thanh-vn-34/demo/",
+  "license": "https://github.com/c87studio/tinh-thanh-vn-34/blob/main/LICENSE",
+  "creator": {
+    "@type": "Organization",
+    "name": "C87 Studio",
+    "url": "https://c87studio.com"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "provinces.json",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://c87studio.github.io/tinh-thanh-vn-34/data/provinces.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "legacy-provinces.json",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://c87studio.github.io/tinh-thanh-vn-34/data/legacy-provinces.json"
+    }
+  ]
+}
+</script>
 <style>
 :root { color-scheme: light dark; --surface:#fff; --base:#f5f2fa; --ink:#211b2c; --muted:#514460; --line:#8a7b9a; --accent:#55308f; --highlight:#f1e7fc; }
 @media (prefers-color-scheme: dark) {
@@ -27,6 +58,11 @@ input:focus-visible, select:focus-visible { outline:3px solid var(--accent); out
 .output { display:block; overflow-wrap:anywhere; margin-top:1rem; min-height:3.5em; border-radius:12px; background:var(--highlight); padding:.85em; }
 .output strong, .output span { display:block; }
 .output span { color:var(--muted); margin-top:.25em; }
+.downloads { margin-top:1.25rem; }
+.downloads p { display:flex; flex-wrap:wrap; gap:.65rem; margin:0; }
+.downloads h2 { font-size:1.1rem; margin:0 0 .65rem; }
+.downloads a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem .75rem; border:1px solid var(--line); border-radius:10px; color:var(--accent); }
+.downloads a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 footer { margin:1rem 0; color:var(--muted); font-size:.9rem; }
 </style>
 </head>
@@ -45,6 +81,13 @@ footer { margin:1rem 0; color:var(--muted); font-size:.9rem; }
     <p id="count" role="status"></p>
     <select id="results" size="7" aria-describedby="hint"></select>
     <output id="output" class="output" for="search results" aria-live="polite"></output>
+  </section>
+  <section class="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">Tải JSON</h2>
+    <p>
+      <a href="../data/provinces.json" download="provinces.json">Tải JSON · 34 tỉnh thành</a>
+      <a href="../data/legacy-provinces.json" download="legacy-provinces.json">Tải JSON · Ánh xạ 63 tỉnh cũ</a>
+    </p>
   </section>
   <footer>Ví dụ độc lập. Chạy ngay trong trình duyệt, không tải dữ liệu từ mạng.</footer>
 </main>

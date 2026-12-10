@@ -57,7 +57,7 @@ test('the single-file demo runs without imports and handles search, keyboard and
   const { readFile } = await import('node:fs/promises');
   const { runInNewContext } = await import('node:vm');
   const html = await readFile(new URL('../demo/index.html', import.meta.url), 'utf8');
-  assert.doesNotMatch(html, /<(?:link|img|script)\b[^>]*(?:src|href)\s*=/i);
+  assert.doesNotMatch(html.replace(/<link rel="canonical" href="[^"]+">/, ''), /<(?:link|img|script)\b[^>]*(?:src|href)\s*=/i);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script);
   const document = {activeElement: null};
