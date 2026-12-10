@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ chọn 34 tỉnh, thành Việt Nam</title>
+<style>
+:root { color-scheme: light dark; --surface:#fff; --base:#f5f2fa; --ink:#211b2c; --muted:#514460; --line:#8a7b9a; --accent:#55308f; --highlight:#f1e7fc; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface:#262133; --base:#181421; --ink:#f5effb; --muted:#d3c4e2; --line:#a692ba; --accent:#d5b1ff; --highlight:#352646; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--base); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
+main { max-width:740px; margin:auto; padding:clamp(18px,5vw,44px); }
+header { margin:0 0 1.5rem; }
+.eyebrow { margin:0; color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; }
+h1 { font-size:clamp(1.5rem,5vw,2.55rem); line-height:1.12; margin:.35em 0 .4em; text-wrap:balance; }
+header p { color:var(--muted); max-width:56ch; }
+section { border:1px solid var(--line); border-radius:20px; background:var(--surface); padding:clamp(14px,4vw,28px); }
+label { display:block; font-weight:650; margin:0 0 .45rem; }
+input, select { width:100%; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+input { padding:.75em; }
+select { padding:.3em; }
+option { padding:.42em .55em; }
+input:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.hint, #count { margin:.4em 0 1em; color:var(--muted); font-size:.9rem; }
+.output { display:block; overflow-wrap:anywhere; margin-top:1rem; min-height:3.5em; border-radius:12px; background:var(--highlight); padding:.85em; }
+.output strong, .output span { display:block; }
+.output span { color:var(--muted); margin-top:.25em; }
+footer { margin:1rem 0; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">C87 Studio · Dữ liệu mở</p>
+    <h1>Bộ chọn 34 tỉnh, thành Việt Nam</h1>
+    <p>Tìm theo tên mới, tên cũ, tên không dấu hoặc một số địa danh du lịch. Dữ liệu hành chính từ ngày 1/7/2025.</p>
+  </header>
+  <section aria-label="Chọn địa phương">
+    <label for="search">Tìm địa phương</label>
+    <input id="search" type="search" autocomplete="off" maxlength="120" aria-describedby="hint">
+    <p class="hint" id="hint">Thử “soc trang”, “tp hcm”, “Sài Gòn” hoặc “Phú Quốc”.</p>
+    <label for="results">Kết quả tìm kiếm</label>
+    <p id="count" role="status"></p>
+    <select id="results" size="7" aria-describedby="hint"></select>
+    <output id="output" class="output" for="search results" aria-live="polite"></output>
+  </section>
+  <footer>Ví dụ độc lập. Chạy ngay trong trình duyệt, không tải dữ liệu từ mạng.</footer>
+</main>
+<noscript>Hãy bật JavaScript để sử dụng bộ chọn.</noscript>
+<script>
+(() => {
+  'use strict';
+const provincesJson = [{"code":"01","name":"Hà Nội","asciiName":"Ha Noi","type":"city"},{"code":"04","name":"Cao Bằng","asciiName":"Cao Bang","type":"province"},{"code":"08","name":"Tuyên Quang","asciiName":"Tuyen Quang","type":"province"},{"code":"11","name":"Điện Biên","asciiName":"Dien Bien","type":"province"},{"code":"12","name":"Lai Châu","asciiName":"Lai Chau","type":"province"},{"code":"14","name":"Sơn La","asciiName":"Son La","type":"province"},{"code":"15","name":"Lào Cai","asciiName":"Lao Cai","type":"province"},{"code":"19","name":"Thái Nguyên","asciiName":"Thai Nguyen","type":"province"},{"code":"20","name":"Lạng Sơn","asciiName":"Lang Son","type":"province"},{"code":"22","name":"Quảng Ninh","asciiName":"Quang Ninh","type":"province"},{"code":"24","name":"Bắc Ninh","asciiName":"Bac Ninh","type":"province"},{"code":"25","name":"Phú Thọ","asciiName":"Phu Tho","type":"province"},{"code":"31","name":"Hải Phòng","asciiName":"Hai Phong","type":"city"},{"code":"33","name":"Hưng Yên","asciiName":"Hung Yen","type":"province"},{"code":"37","name":"Ninh Bình","asciiName":"Ninh Binh","type":"province"},{"code":"38","name":"Thanh Hóa","asciiName":"Thanh Hoa","type":"province"},{"code":"40","name":"Nghệ An","asciiName":"Nghe An","type":"province"},{"code":"42","name":"Hà Tĩnh","asciiName":"Ha Tinh","type":"province"},{"code":"44","name":"Quảng Trị","asciiName":"Quang Tri","type":"province"},{"code":"46","name":"Huế","asciiName":"Hue","type":"city"},{"code":"48","name":"Đà Nẵng","asciiName":"Da Nang","type":"city"},{"code":"51","name":"Quảng Ngãi","asciiName":"Quang Ngai","type":"province"},{"code":"52","name":"Gia Lai","asciiName":"Gia Lai","type":"province"},{"code":"56","name":"Khánh Hòa","asciiName":"Khanh Hoa","type":"province"},{"code":"66","name":"Đắk Lắk","asciiName":"Dak Lak","type":"province"},{"code":"68","name":"Lâm Đồng","asciiName":"Lam Dong","type":"province"},{"code":"75","name":"Đồng Nai","asciiName":"Dong Nai","type":"province"},{"code":"79","name":"Hồ Chí Minh","asciiName":"Ho Chi Minh","type":"city"},{"code":"80","name":"Tây Ninh","asciiName":"Tay Ninh","type":"province"},{"code":"82","name":"Đồng Tháp","asciiName":"Dong Thap","type":"province"},{"code":"86","name":"Vĩnh Long","asciiName":"Vinh Long","type":"province"},{"code":"91","name":"An Giang","asciiName":"An Giang","type":"province"},{"code":"92","name":"Cần Thơ","asciiName":"Can Tho","type":"city"},{"code":"96","name":"Cà Mau","asciiName":"Ca Mau","type":"province"}];
+const legacyJson = [{"name":"Hà Nội","currentCode":"01"},{"name":"Cao Bằng","currentCode":"04"},{"name":"Hà Giang","currentCode":"08"},{"name":"Tuyên Quang","currentCode":"08"},{"name":"Điện Biên","currentCode":"11"},{"name":"Lai Châu","currentCode":"12"},{"name":"Sơn La","currentCode":"14"},{"name":"Lào Cai","currentCode":"15"},{"name":"Yên Bái","currentCode":"15"},{"name":"Bắc Kạn","currentCode":"19"},{"name":"Thái Nguyên","currentCode":"19"},{"name":"Lạng Sơn","currentCode":"20"},{"name":"Quảng Ninh","currentCode":"22"},{"name":"Bắc Giang","currentCode":"24"},{"name":"Bắc Ninh","currentCode":"24"},{"name":"Hòa Bình","currentCode":"25"},{"name":"Phú Thọ","currentCode":"25"},{"name":"Vĩnh Phúc","currentCode":"25"},{"name":"Hải Dương","currentCode":"31"},{"name":"Hải Phòng","currentCode":"31"},{"name":"Hưng Yên","currentCode":"33"},{"name":"Thái Bình","currentCode":"33"},{"name":"Hà Nam","currentCode":"37"},{"name":"Nam Định","currentCode":"37"},{"name":"Ninh Bình","currentCode":"37"},{"name":"Thanh Hóa","currentCode":"38"},{"name":"Nghệ An","currentCode":"40"},{"name":"Hà Tĩnh","currentCode":"42"},{"name":"Quảng Bình","currentCode":"44"},{"name":"Quảng Trị","currentCode":"44"},{"name":"Huế","currentCode":"46"},{"name":"Đà Nẵng","currentCode":"48"},{"name":"Quảng Nam","currentCode":"48"},{"name":"Kon Tum","currentCode":"51"},{"name":"Quảng Ngãi","currentCode":"51"},{"name":"Bình Định","currentCode":"52"},{"name":"Gia Lai","currentCode":"52"},{"name":"Khánh Hòa","currentCode":"56"},{"name":"Ninh Thuận","currentCode":"56"},{"name":"Đắk Lắk","currentCode":"66"},{"name":"Phú Yên","currentCode":"66"},{"name":"Bình Thuận","currentCode":"68"},{"name":"Đắk Nông","currentCode":"68"},{"name":"Lâm Đồng","currentCode":"68"},{"name":"Bình Phước","currentCode":"75"},{"name":"Đồng Nai","currentCode":"75"},{"name":"Bà Rịa - Vũng Tàu","currentCode":"79"},{"name":"Bình Dương","currentCode":"79"},{"name":"Hồ Chí Minh","currentCode":"79"},{"name":"Long An","currentCode":"80"},{"name":"Tây Ninh","currentCode":"80"},{"name":"Đồng Tháp","currentCode":"82"},{"name":"Tiền Giang","currentCode":"82"},{"name":"Bến Tre","currentCode":"86"},{"name":"Trà Vinh","currentCode":"86"},{"name":"Vĩnh Long","currentCode":"86"},{"name":"An Giang","currentCode":"91"},{"name":"Kiên Giang","currentCode":"91"},{"name":"Cần Thơ","currentCode":"92"},{"name":"Hậu Giang","currentCode":"92"},{"name":"Sóc Trăng","currentCode":"92"},{"name":"Bạc Liêu","currentCode":"96"},{"name":"Cà Mau","currentCode":"96"}];
+const placesJson = [{"name":"Phú Quốc","legacyName":"Kiên Giang","aliases":["Đảo Phú Quốc"]},{"name":"Rạch Giá","legacyName":"Kiên Giang"},{"name":"Hà Tiên","legacyName":"Kiên Giang"},{"name":"Hội An","legacyName":"Quảng Nam","aliases":["Phố cổ Hội An"]}];
+
+
+
+const provinces                      = Object.freeze(provincesJson.map((p) =>
+  Object.freeze({ ...p, type: p.type                     }),
+));
+const legacyProvinces                            = Object.freeze(legacyJson.map((p) => Object.freeze({ ...p })));
+const places                   = Object.freeze((placesJson                    ).map((p) =>
+  Object.freeze({ ...p, ...(p.aliases ? { aliases: Object.freeze([...p.aliases]) } : {}) }),
+));
+
+/** Lowercase Vietnamese text, remove accents, and standardize punctuation/admin prefixes. */
+function chuanHoa(input        )         {
+  return input.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, ' ').trim()
+    .replace(/^(?:tinh|thanh pho|t\s+p|tp) +/, '');
+}
+
+const currentByCode = new Map(provinces.map((p) => [p.code, p]));
+const currentByName = new Map(provinces.map((p) => [chuanHoa(p.name), p]));
+const legacyByName = new Map(legacyProvinces.map((p) => [chuanHoa(p.name), p]));
+const provinceAliases = new Map([
+  ['hcm', 'ho chi minh'], ['hcmc', 'ho chi minh'], ['sai gon', 'ho chi minh'],
+  ['saigon', 'ho chi minh'], ['hn', 'ha noi'],
+]);
+const placeByName = new Map               ();
+for (const place of places) {
+  for (const name of [place.name, ...(place.aliases ?? [])]) {
+    placeByName.set(chuanHoa(name), place);
+  }
+}
+
+function provinceHit(province          )         {
+  return { province, queryName: province.name, kind: 'province' };
+}
+function legacyHit(old                )                     {
+  const province = currentByCode.get(old.currentCode);
+  return province && { province, queryName: old.name, legacyName: old.name, kind: 'legacy' };
+}
+function placeHit(place       )                     {
+  const old = legacyByName.get(chuanHoa(place.legacyName));
+  if (!old) return undefined;
+  const province = currentByCode.get(old.currentCode);
+  return province && { province, queryName: place.name, legacyName: old.name, kind: 'place' };
+}
+
+/**
+ * Resolve an exact name, alias, or current code. An exact current name takes
+ * priority over a same-name legacy entry; use legacyProvinces for historical rows.
+ */
+function traCuu(input        )                     {
+  const query = chuanHoa(input);
+  if (!query) return undefined;
+  const key = provinceAliases.get(query) ?? query;
+  const current = currentByCode.get(key) ?? currentByName.get(key);
+  if (current) return provinceHit(current);
+  const old = legacyByName.get(key);
+  if (old) return legacyHit(old);
+  // Allow both names even if one is absent in a chosen 63-row snapshot.
+  if (key === 'thua thien hue') {
+    const hue = currentByName.get('hue');
+    if (hue) return { province: hue, queryName: 'Thừa Thiên Huế', legacyName: 'Thừa Thiên Huế', kind: 'legacy' };
+  }
+  const place = placeByName.get(key);
+  return place && placeHit(place);
+}
+
+function timTinhMoi(input        )                       {
+  return traCuu(input)?.province;
+}
+
+function nhanKetQua(hit        )         {
+  const current = hit.province.name;
+  if (hit.kind === 'province') return current;
+  const changedName = chuanHoa(hit.legacyName ?? '') !== chuanHoa(current);
+  if (hit.kind === 'legacy') return changedName ? `${hit.queryName} (${current} mới)` : current;
+  return changedName
+    ? `${hit.queryName} (${hit.legacyName} cũ → ${current} mới)`
+    : `${hit.queryName} (${current})`;
+}
+
+function nhanHienThi(input        )                     {
+  const hit = traCuu(input);
+  return hit && nhanKetQua(hit);
+}
+
+/** Partial, accent-insensitive search; list all current provinces if empty. */
+function timKiem(input        )           {
+  const query = chuanHoa(input);
+  if (!query) return provinces.map(provinceHit);
+  const results           = [];
+  const seen = new Set        ();
+  const add = (hit                    ) => {
+    if (!hit) return;
+    const key = `${hit.province.code}:${chuanHoa(hit.queryName)}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    results.push(hit);
+  };
+  const matches = (...names          ) => names.some((name) => chuanHoa(name).includes(query));
+  add(traCuu(input));
+  for (const p of provinces) {
+    const aliases = [...provinceAliases].filter(([, key]) => key === chuanHoa(p.name)).map(([alias]) => alias);
+    if (matches(p.name, p.code, ...aliases)) add(provinceHit(p));
+  }
+  for (const p of legacyProvinces) if (matches(p.name)) add(legacyHit(p));
+  for (const p of places) if (matches(p.name, ...(p.aliases ?? []))) add(placeHit(p));
+  return results;
+}
+
+
+  const search = document.getElementById('search');
+  const results = document.getElementById('results');
+  const count = document.getElementById('count');
+  const output = document.getElementById('output');
+  let entries = [];
+
+  function show(hit) {
+    output.replaceChildren();
+    if (!hit) {
+      output.textContent = 'Chọn một kết quả để xem mã tỉnh hiện hành.';
+      return;
+    }
+    const place = document.createElement('strong');
+    place.textContent = nhanKetQua(hit);
+    const detail = document.createElement('span');
+    detail.textContent = `Mã hiện hành: ${hit.province.code} · ${hit.province.name}`;
+    output.append(place, detail);
+  }
+
+  function update() {
+    entries = timKiem(search.value);
+    const options = entries.map((hit, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = nhanKetQua(hit);
+      return option;
+    });
+    results.replaceChildren(...options);
+    results.disabled = options.length === 0;
+    count.textContent = options.length ? `${options.length} kết quả` : 'Không tìm thấy kết quả.';
+    const exact = traCuu(search.value);
+    results.selectedIndex = exact
+      ? entries.findIndex((hit) => hit.queryName === exact.queryName && hit.province.code === exact.province.code)
+      : -1;
+    show(entries[results.selectedIndex]);
+  }
+
+  search.addEventListener('input', update);
+  search.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' || event.isComposing || entries.length === 0) return;
+    event.preventDefault();
+    if (results.selectedIndex < 0) results.selectedIndex = 0;
+    show(entries[results.selectedIndex]);
+    results.focus();
+  });
+  results.addEventListener('input', () => show(entries[results.selectedIndex]));
+  results.addEventListener('change', () => show(entries[results.selectedIndex]));
+  update();
+})();
+</script>
+</body>
+</html>

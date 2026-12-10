@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ chọn 34 tỉnh, thành Việt Nam</title>
+<style>
+:root { color-scheme: light dark; --surface:#fff; --base:#f5f2fa; --ink:#211b2c; --muted:#514460; --line:#8a7b9a; --accent:#55308f; --highlight:#f1e7fc; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface:#262133; --base:#181421; --ink:#f5effb; --muted:#d3c4e2; --line:#a692ba; --accent:#d5b1ff; --highlight:#352646; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--base); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
+main { max-width:740px; margin:auto; padding:clamp(18px,5vw,44px); }
+header { margin:0 0 1.5rem; }
+.eyebrow { margin:0; color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.8rem; text-transform:uppercase; }
+h1 { font-size:clamp(1.5rem,5vw,2.55rem); line-height:1.12; margin:.35em 0 .4em; text-wrap:balance; }
+header p { color:var(--muted); max-width:56ch; }
+section { border:1px solid var(--line); border-radius:20px; background:var(--surface); padding:clamp(14px,4vw,28px); }
+label { display:block; font-weight:650; margin:0 0 .45rem; }
+input, select { width:100%; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+input { padding:.75em; }
+select { padding:.3em; }
+option { padding:.42em .55em; }
+input:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.hint, #count { margin:.4em 0 1em; color:var(--muted); font-size:.9rem; }
+.output { display:block; overflow-wrap:anywhere; margin-top:1rem; min-height:3.5em; border-radius:12px; background:var(--highlight); padding:.85em; }
+.output strong, .output span { display:block; }
+.output span { color:var(--muted); margin-top:.25em; }
+footer { margin:1rem 0; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">C87 Studio · Dữ liệu mở</p>
+    <h1>Bộ chọn 34 tỉnh, thành Việt Nam</h1>
+    <p>Tìm theo tên mới, tên cũ, tên không dấu hoặc một số địa danh du lịch. Dữ liệu hành chính từ ngày 1/7/2025.</p>
+  </header>
+  <section aria-label="Chọn địa phương">
+    <label for="search">Tìm địa phương</label>
+    <input id="search" type="search" autocomplete="off" maxlength="120" aria-describedby="hint">
+    <p class="hint" id="hint">Thử “soc trang”, “tp hcm”, “Sài Gòn” hoặc “Phú Quốc”.</p>
+    <label for="results">Kết quả tìm kiếm</label>
+    <p id="count" role="status"></p>
+    <select id="results" size="7" aria-describedby="hint"></select>
+    <output id="output" class="output" for="search results" aria-live="polite"></output>
+  </section>
+  <footer>Ví dụ độc lập. Chạy ngay trong trình duyệt, không tải dữ liệu từ mạng.</footer>
+</main>
+<noscript>Hãy bật JavaScript để sử dụng bộ chọn.</noscript>
+<script>
+(() => {
+  'use strict';
+/* INJECT_DATA_AND_SDK */
+
+  const search = document.getElementById('search');
+  const results = document.getElementById('results');
+  const count = document.getElementById('count');
+  const output = document.getElementById('output');
+  let entries = [];
+
+  function show(hit) {
+    output.replaceChildren();
+    if (!hit) {
+      output.textContent = 'Chọn một kết quả để xem mã tỉnh hiện hành.';
+      return;
+    }
+    const place = document.createElement('strong');
+    place.textContent = nhanKetQua(hit);
+    const detail = document.createElement('span');
+    detail.textContent = `Mã hiện hành: ${hit.province.code} · ${hit.province.name}`;
+    output.append(place, detail);
+  }
+
+  function update() {
+    entries = timKiem(search.value);
+    const options = entries.map((hit, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = nhanKetQua(hit);
+      return option;
+    });
+    results.replaceChildren(...options);
+    results.disabled = options.length === 0;
+    count.textContent = options.length ? `${options.length} kết quả` : 'Không tìm thấy kết quả.';
+    const exact = traCuu(search.value);
+    results.selectedIndex = exact
+      ? entries.findIndex((hit) => hit.queryName === exact.queryName && hit.province.code === exact.province.code)
+      : -1;
+    show(entries[results.selectedIndex]);
+  }
+
+  search.addEventListener('input', update);
+  search.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' || event.isComposing || entries.length === 0) return;
+    event.preventDefault();
+    if (results.selectedIndex < 0) results.selectedIndex = 0;
+    show(entries[results.selectedIndex]);
+    results.focus();
+  });
+  results.addEventListener('input', () => show(entries[results.selectedIndex]));
+  results.addEventListener('change', () => show(entries[results.selectedIndex]));
+  update();
+})();
+</script>
+</body>
+</html>
